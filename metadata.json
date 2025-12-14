@@ -1,0 +1,5 @@
+{
+  "name": "Tradelly Lite",
+  "description": "A simple MVP for small trade teams to manage jobs, threads, and time tracking.",
+  "requestFramePermissions": []
+}
