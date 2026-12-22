@@ -1,20 +1,29 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Tradelly Lite
 
-# Run and deploy your AI Studio app
+A small MVP for trade teams (plumbers, electricians, installers) to run jobs, quotes, invoices and timesheets in one place.
 
-This contains everything you need to run your app locally.
+## What's in it
 
-View your app in AI Studio: https://ai.studio/apps/drive/12C1pAL26rgnCiXSiGzO-hKryjWfdnu6K
+- Job board with job detail, team chat and customer chat
+- Quotations, sales orders and invoices, plus a simple accounting dashboard
+- Timesheets with a calendar and reminders
+- Team settings, roles and a super-admin view
+- Work in progress: a voice assistant on the Gemini Live API (`hooks/useLiveAssistant.ts`). It streams microphone audio to the model and declares two tools, `createJob` and `listJobs`. It is not wired into the app yet: the tools still point at a mock store that isn't in this repo.
 
-## Run Locally
+## Stack
 
-**Prerequisites:**  Node.js
+- React 19, TypeScript, Vite
+- Supabase (Postgres, auth, row-level security). The schema is in `supabase/migrations`.
+- Google Gemini (`@google/genai`) for the voice assistant prototype
 
+## Run it locally
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+```bash
+npm install
+cp .env.example .env.local   # add your GEMINI_API_KEY and Supabase URL and anon key
+npm run dev
+```
+
+## How it was built
+
+Built with Google AI Studio.
